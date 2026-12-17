@@ -15,5 +15,7 @@ macro-paths:
 snapshot-paths:
   - snapshots
 models:
+  3_MARTS:
+    +materialized: table
   dbt_CLINICAL_TRIALS:
     +materialized: view

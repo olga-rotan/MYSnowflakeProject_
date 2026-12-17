@@ -1,0 +1,2 @@
+SELECT ORPHA_CODE as ORPHAN_CODE, MESH_TERM
+FROM {{ref ('orphan')}}

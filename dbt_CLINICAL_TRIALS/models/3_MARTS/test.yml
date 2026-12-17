@@ -1,0 +1,40 @@
+
+models:
+  - name: stg_Studies
+    columns:
+      - name: NCT_ID
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_Studies_core
+    columns:
+      - name: NCT_ID
+        data_tests:
+          - unique
+          - not_null
+  - name: fct_Studies
+    columns:
+      - name: NCT_ID
+        data_tests:
+          - not_null
+  - name: fct_Studies_core
+    columns:
+      - name: NCT_ID
+        data_tests:
+          - not_null
+  - name: dim_study_sites
+    columns:
+      - name: NCT_ID
+        data_tests:
+          - not_null
+  - name: dim_study_sponsors
+    columns:
+      - name: NCT_ID
+        data_tests:
+          - not_null
+  - name: dim_orphan
+    columns:
+      - name: MESH_TERM
+        data_tests:
+          - unique
+          - not_null        
