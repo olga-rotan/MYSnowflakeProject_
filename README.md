@@ -1,2 +1,2 @@
-# MYSnowflakeProject_
+# MYSnowflakeProject
 Project for ClinicalTrials
