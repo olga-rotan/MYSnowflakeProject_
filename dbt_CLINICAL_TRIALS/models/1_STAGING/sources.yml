@@ -1,0 +1,15 @@
+sources:
+  - name: ANALYTICS
+    database: CLINICAL_TRIALS_DB
+    schema: ANALYTICS
+    tables:
+      - name: STUDIES_CORE
+        identifier: STUDIES_CORE
+      - name: STUDIES
+        identifier: STUDIES
+      - name: STUDY_CONDITIONS
+        identifier: STUDY_CONDITIONS
+      - name: STUDY_SITES
+        identifier: STUDY_SITES  
+      - name: STUDY_SPONSORS
+        identifier: STUDY_SPONSORS
