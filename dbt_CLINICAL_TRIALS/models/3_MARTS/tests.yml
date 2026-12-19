@@ -7,7 +7,14 @@ models:
           - relationships:
               to: ref('stg_Studies_core')
               field: NCT_ID
-
+      - name: STUDY_TYPE
+        data_tests:
+          - accepted_values:
+              values:
+                - INTERVENTIONAL
+                - OBSERVATIONAL
+                - EXPANDED_ACCESS
+                - ""
   - name: dim_study_sites
     columns:
       - name: NCT_ID
