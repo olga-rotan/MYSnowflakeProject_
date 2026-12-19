@@ -13,11 +13,12 @@ Dieses Repository dokumentiert ein End-to-End-Datenanalyse- und Data-Engineering
 
 1. [Projektdefinition & Datenquelle](#-1-projektdefinition--datenquelle)
 2. [Fragestellungen](#-2-fragestellungen)
-3. [ERD & Tabellenübersicht](#-3-erd--tabellen%C3%BCbersicht)
-4. [Explorative Datenanalyse & Datenqualität](#-4-explorative-datenanalyse--datenqualit%C3%A4t)
-5. [dbt-Grundstruktur & Star Schema](#-5-dbt-grundstruktur--star-schema)
-6. [Ergebnisse & Antworten auf die Fragestellungen](#-6-ergebnisse--antworten-auf-die-fragestellungen)
-7. [Hintergrund: Was sind Orphan / Rare Diseases?](#-7-hintergrund-was-sind-orphan--rare-diseases)
+3. [Hintergrund: Was sind Orphan / Rare Diseases?](#-7-hintergrund-was-sind-orphan--rare-diseases)
+4. [ERD & Tabellenübersicht](#-3-erd--tabellen%C3%BCbersicht)
+5. [Explorative Datenanalyse & Datenqualität](#-4-explorative-datenanalyse--datenqualit%C3%A4t)
+6. [dbt-Grundstruktur & Star Schema](#-5-dbt-grundstruktur--star-schema)
+7. [Ergebnisse & Antworten auf die Fragestellungen](#-6-ergebnisse--antworten-auf-die-fragestellungen)
+
 8. [Technologie-Stack](#-8-technologie-stack)
 
 ---
@@ -46,8 +47,30 @@ Dieses Repository dokumentiert ein End-to-End-Datenanalyse- und Data-Engineering
 7. Wer treibt die Forschung zu seltenen Krankheiten voran – die **Pharmaindustrie** oder **akademische/staatliche Einrichtungen**?
 
 ---
+## ℹ️ 3. Hintergrund: Was sind Orphan / Rare Diseases?
 
-## 🗂️ 3. ERD & Tabellenübersicht
+* **Orphan Diseases** („Waisenkrankheiten“) sind synonym mit **seltene Erkrankungen** bzw. **rare diseases** – medizinisch bedeutsame, meist chronische oder lebensbedrohliche Krankheiten, die nur wenige Menschen betreffen, aber in Summe Millionen von Patienten weltweit berühren.
+**„Orphan Disease“** wird in der englischen Fachsprache genutzt, oft im Kontext der Arzneimittelentwicklung – „orphans“ als „Waisen“ der Medizin, weil es für diese Erkrankungen oft wenig Forschungsförderung gibt.
+
+* In der Europäischen Union gilt: Maximal **5 von 10.000 Einwohner betroffen** (entspricht < 0,05 %). In Deutschland und anderen Ländern gelten ähnliche, teils leicht abweichende Schwellenwerte (z. B. USA: < 200.000 Betroffene; Japan: < 50.000).
+Die WHO definiert rare diseases als Erkrankungen, die **weniger als 65 von 100.000 Menschen** betreffen. 
+
+* **Häufigkeit**: Jeder Fall ist selten, aber insgesamt betreffen seltene Erkrankungen weltweit über 300 Mio. Menschen 
+* **Ursache**: Etwa **80 % sind genetisch bedingt**.
+* **Verlauf**: Meist chronisch, oft lebenslang, teilweise schwer einschränkend; häufiger Beginn im Kindesalter.
+* **Diagnose**: Langsame oder schwierige Diagnosestellung, oft wegen unzureichender Versorgung und fehlender Therapien.
+* **Therapie**: In vielen Fällen existieren noch keine wirksamen Behandlungen; „Orphan Drugs“ sind Medikamente, die gezielt für solche Erkrankungen entwickelt werden.
+
+* **Beispiele**:
+ <br> Stoffwechselkrankheiten: Mukoviszidose, Morbis Gaucher, Mukopolysaccharidose VII.
+<br> Blut- und Krebserkrankungen: akute lymphatische Leukämie (ALL). 
+<br> Nervensystem: Lennox-Gastaut-Syndrom, Schwannomatose. 
+<br> Weitere: Morbus Fabry, Morbus Wilson. 
+
+---
+
+
+## 🗂️ 4. ERD & Tabellenübersicht
 <details> <summary><b>ER Diagram </b></summary>
 
   <img width="954" height="881" alt="ERD" src="https://github.com/user-attachments/assets/bcd50e02-f8cb-43e1-8c04-22e89a417efe" />
@@ -68,7 +91,7 @@ Dieses Repository dokumentiert ein End-to-End-Datenanalyse- und Data-Engineering
 
 ---
 
-## 🔍 4. Explorative Datenanalyse & Datenqualität
+## 🔍 5. Explorative Datenanalyse & Datenqualität
 
 * **Geschäftsvorgänge:** Enthalten in den Tabellen `STUDIES` und `STUDIES_CORE`.
 * **Abgedeckter Zeitraum (`STUDY_PAYLOAD`):**
@@ -92,21 +115,26 @@ Dieses Repository dokumentiert ein End-to-End-Datenanalyse- und Data-Engineering
 
 ---
 
-## ⭐ 5. dbt-Grundstruktur & Star Schema
+## ⭐ 6. dbt-Grundstruktur, Data Tests & Star Schema
 
-* **Faktentabelle (Granularität):** 1 Zeile repräsentiert **1 klinische Studie** (`PK = NCT_ID`).
-* **Zentrale Kennzahlen / Attribute:** `NCT_ID`, `ACRONYM`, `PHASE`, `PRIMARY_PURPOSE`, `ALLOCATION`, `ENROLLMENT`, `ENROLLMENT_TYPE`, `START_DATE`, `START_YEAR`, `COMPLETION_DATE`, `GENDER`, `HEALTHY_VOLUNTEERS`, `INTERVENTION_TYPES`, `BRIEF_TITLE`, `OFFICIAL_TITLE`, `ORGANIZATION_NAME`, `LEAD_SPONSOR_NAME`, `OVERALL_STATUS`, `STUDY_TYPE`, `ENROLLMENT_COUNT`, `ELIGIBILITY_CRITERIA`, `BRIEF_SUMMARY`, `MESH_TERM`, `IS_DIRECT`.
+* **Faktentabelle:** `FCT_STUDIES`
+ * **(Granularität):** 1 Zeile repräsentiert **1 klinische Studie** (`PK = NCT_ID`).
+ * **Zentrale Kennzahlen / Attribute:** `NCT_ID`, `ACRONYM`, `PHASE`, `ENROLLMENT`, `ENROLLMENT_TYPE`, `START_DATE`, `START_YEAR`, `COMPLETION_DATE`,`BRIEF_TITLE`, `OFFICIAL_TITLE`, `ORGANIZATION_NAME`,  `LEAD_SPONSOR_NAME`, `OVERALL_STATUS`, `STUDY_TYPE`, `ENROLLMENT_COUNT`, `MESH_TERM`, `IS_DIRECT`.
 * **Dimensionstabellen:**
-  1. `DIM_ORPHAN` (Identifikation über `MESH_TERM`)
+  1. `DIM_STUDY_CONDITIONS` (Identifikation über `MESH_TERM`)
   2. `DIM_STUDY_SITES`
   3. `DIM_STUDY_SPONSORS`
 * **Seed**:
    Tabelle **DIM_ORPHAN**: Namensregister für Orphan/seltene Krankheiten.
 * **Begründung der Granularität:** Durch die Ebene *„1 Zeile = 1 Studie“* lassen sich Studien konsistent zählen, mit Dimensionen verknüpfen und kategorisieren.
+* **dbt-Tests**: die Datenqualität und Referenzintegrität prüfen:
+  1. **`fct_Studies` (`NCT_ID`)**: Muss vorhanden sein (`not_null`) und auf `stg_Studies_core` referenzieren (`relationships`).
+  2. **`dim_study_sites` & `dim_study_sponsors` (`NCT_ID`)**: Prüfen `not_null` als Fehler und die Referenz auf `fct_Studies` nur als **Warnung** (`severity: warn`), da Dimensionen und Faktentabelle fachlich nicht strikt gekoppelt sind (NCT_IDs können bei diesen Tabellen mehrfach vorkommen, da eine Studie mehrere Study Sites sowie mehrere Sponsoren haben darf).
+  3. **`dim_orphan` (`MESH_TERM`)**: Erzwingt Eindeutigkeit (`unique`) und Vollständigkeit (`not_null`).
 
 ---
 
-## 📊 6. Ergebnisse & Antworten auf die Fragestellungen
+## 📊 7. Ergebnisse & Antworten auf die Fragestellungen
 
 ### 1️⃣ Top 10 Conditions vs. Rare Diseases (USA, Deutschland & Rest der Welt)
 
@@ -328,32 +356,10 @@ Dieses Repository dokumentiert ein End-to-End-Datenanalyse- und Data-Engineering
 
 ---
 
-## ℹ️ 7. Hintergrund: Was sind Orphan / Rare Diseases?
-
-* **Orphan Diseases** („Waisenkrankheiten“) sind synonym mit **seltene Erkrankungen** bzw. **rare diseases** – medizinisch bedeutsame, meist chronische oder lebensbedrohliche Krankheiten, die nur wenige Menschen betreffen, aber in Summe Millionen von Patienten weltweit berühren.
-**„Orphan Disease“** wird in der englischen Fachsprache genutzt, oft im Kontext der Arzneimittelentwicklung – „orphans“ als „Waisen“ der Medizin, weil es für diese Erkrankungen oft wenig Forschungsförderung gibt.
-
-* In der Europäischen Union gilt: Maximal **5 von 10.000 Einwohner betroffen** (entspricht < 0,05 %). In Deutschland und anderen Ländern gelten ähnliche, teils leicht abweichende Schwellenwerte (z. B. USA: < 200.000 Betroffene; Japan: < 50.000).
-Die WHO definiert rare diseases als Erkrankungen, die **weniger als 65 von 100.000 Menschen** betreffen. 
-
-* **Häufigkeit**: Jeder Fall ist selten, aber insgesamt betreffen seltene Erkrankungen weltweit über 300 Mio. Menschen 
-* **Ursache**: Etwa **80 % sind genetisch bedingt**.
-* **Verlauf**: Meist chronisch, oft lebenslang, teilweise schwer einschränkend; häufiger Beginn im Kindesalter.
-* **Diagnose**: Langsame oder schwierige Diagnosestellung, oft wegen unzureichender Versorgung und fehlender Therapien.
-* **Therapie**: In vielen Fällen existieren noch keine wirksamen Behandlungen; „Orphan Drugs“ sind Medikamente, die gezielt für solche Erkrankungen entwickelt werden.
-
-* **Beispiele**:
- <br> Stoffwechselkrankheiten: Mukoviszidose, Morbis Gaucher, Mukopolysaccharidose VII.
-<br> Blut- und Krebserkrankungen: akute lymphatische Leukämie (ALL). 
-<br> Nervensystem: Lennox-Gastaut-Syndrom, Schwannomatose. 
-<br> Weitere: Morbus Fabry, Morbus Wilson. 
-
----
-
 ## 🛠️ 8. Technologie-Stack
 
 * **Data Warehouse & Marketplace:** Snowflake (`CLINICAL_TRIALS_RESEARCH_DATABASE`)
-* **Transformation & Modellierung:** dbt (Star Schema)
+* **Transformation & Modellierung:** dbt (Star Schema), mermaid.live (ERD)
 * **Abfragesprache:** SQL
 * **Visualisierung & Präsentation:** Snowsight Charts & PowerPoint 
 
