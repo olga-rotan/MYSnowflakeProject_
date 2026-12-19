@@ -7,6 +7,10 @@ models:
           - relationships:
               to: ref('stg_Studies_core')
               field: NCT_ID
+      - name: ENROLLMENT
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
       - name: STUDY_TYPE
         data_tests:
           - accepted_values:
@@ -24,7 +28,7 @@ models:
               to: ref('fct_Studies')
               field: NCT_ID
               config:
-                 severity: warn
+                 severity: warn   -- hier kann eine Studie (eine NCT_ID) mehreren Sites haben.
   - name: dim_study_sponsors
     columns:
       - name: NCT_ID
@@ -34,7 +38,7 @@ models:
               to: ref('fct_Studies')
               field: NCT_ID
               config:
-                 severity: warn
+                 severity: warn   -- hier können mehrere Study_Sponsors zu eine Studie hingehören.
 
   - name: dim_orphan
     columns:
