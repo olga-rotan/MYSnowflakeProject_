@@ -28,7 +28,7 @@ models:
               to: ref('fct_Studies')
               field: NCT_ID
               config:
-                 severity: warn   -- hier kann eine Studie (eine NCT_ID) mehreren Sites haben.
+                 severity: warn   #hier kann eine Studie (eine NCT_ID) mehreren Sites haben.
   - name: dim_study_sponsors
     columns:
       - name: NCT_ID
@@ -38,7 +38,7 @@ models:
               to: ref('fct_Studies')
               field: NCT_ID
               config:
-                 severity: warn   -- hier können mehrere Study_Sponsors zu eine Studie hingehören.
+                 severity: warn   #hier können mehrere Study_Sponsors zu einer Studie hingehören.
 
   - name: dim_orphan
     columns:

@@ -1,0 +1,11 @@
+snapshots:
+  - name: studies_core_snapshot
+    relation: source('ANALYTICS', 'STUDIES_CORE')
+    config:
+      database: CLINICAL_TRIALS_DB
+      schema: SNAPSHOTS
+      unique_key: NCT_ID
+      strategy: timestamp
+      updated_at: VERSION_HOLDER
+      dbt_valid_to_current: "to_date('9999-12-31')"
+
