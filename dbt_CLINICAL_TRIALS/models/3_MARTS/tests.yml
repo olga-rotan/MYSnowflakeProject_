@@ -1,0 +1,37 @@
+models:
+  - name: fct_Studies
+    columns:
+      - name: NCT_ID
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_Studies_core')
+              field: NCT_ID
+
+  - name: dim_study_sites
+    columns:
+      - name: NCT_ID
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('fct_Studies')
+              field: NCT_ID
+              config:
+                 severity: warn
+  - name: dim_study_sponsors
+    columns:
+      - name: NCT_ID
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('fct_Studies')
+              field: NCT_ID
+              config:
+                 severity: warn
+
+  - name: dim_orphan
+    columns:
+      - name: MESH_TERM
+        data_tests:
+          - unique
+          - not_null
